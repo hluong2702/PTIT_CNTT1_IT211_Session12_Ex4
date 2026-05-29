@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Student API - AOP Logging Exception Handler",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Get student by id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV003\",\n  \"fullName\": \"Le Van C\",\n  \"major\": \"Computer Science\",\n  \"gpa\": 3.4\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV001\",\n  \"fullName\": \"Nguyen Van A Updated\",\n  \"major\": \"Information Technology\",\n  \"gpa\": 3.8\n}"
+        },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/2"
+      }
+    },
+    {
+      "name": "Get missing student - 404 JSON",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/999"
+      }
+    }
+  ]
+}

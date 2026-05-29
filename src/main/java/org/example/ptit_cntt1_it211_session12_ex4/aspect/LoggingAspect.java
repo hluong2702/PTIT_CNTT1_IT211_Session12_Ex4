@@ -1,0 +1,49 @@
+package org.example.ptit_cntt1_it211_session12_ex4.aspect;
+
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.AfterThrowing;
+import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.JoinPoint;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
+
+@Aspect
+@Component
+public class LoggingAspect {
+    private static final Logger logger = LoggerFactory.getLogger(LoggingAspect.class);
+
+    @Before("within(org.example.ptit_cntt1_it211_session12_ex4.controller..*)")
+    public void logBeforeController(JoinPoint joinPoint) {
+        logger.info("Entering controller method: {} with args: {}",
+                joinPoint.getSignature().getName(),
+                Arrays.toString(joinPoint.getArgs()));
+    }
+
+    @Around("within(org.example.ptit_cntt1_it211_session12_ex4.controller..*)")
+    public Object measureControllerExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
+        long startTime = System.currentTimeMillis();
+        try {
+            return joinPoint.proceed();
+        } finally {
+            long duration = System.currentTimeMillis() - startTime;
+            logger.info("Controller method {} executed in {} ms",
+                    joinPoint.getSignature().getName(),
+                    duration);
+        }
+    }
+
+    @AfterThrowing(
+            pointcut = "within(org.example.ptit_cntt1_it211_session12_ex4.service..*)",
+            throwing = "exception"
+    )
+    public void logServiceException(JoinPoint joinPoint, Throwable exception) {
+        logger.warn("Exception thrown by service method {}: {}",
+                joinPoint.getSignature().getName(),
+                exception.getMessage());
+    }
+}
